@@ -604,11 +604,10 @@ a { color: var(--accent); }
       <p>You can put the rest of your script in your own words. The CTA is the one line you don't change.</p>
     </div>
     <ol class="steps">
-      <li><div><h3>Post 3 videos a day</h3><p>Spread them through the day, cross-posted to TikTok, Instagram, YouTube and Facebook.</p></div></li>
-      <li><div><h3>Tag every description</h3><p>Put <b>#menufitcreator</b> or <b>#menufitpartner</b> (you only need one) and <b>@menufit.app</b> in the description of every video, on every platform.</p></div></li>
+      <li><div><h3>Ramp up to 3 videos a day</h3><p>Once your accounts are fully warm: <b>1 video on your first day</b> of posting, <b>2 on the second</b>, then <b>3 a day</b> from the third day on. Keep engaging in the niche through those first days. Spread posts through the day, cross-posted to TikTok, Instagram, YouTube and Facebook.</p></div></li>
+      <li><div><h3>Put "MenuFit partner" in your bio</h3><p>Add <b>MenuFit partner</b> to your bio on every account. <b>No hashtags or tags needed</b> in your captions.</p></div></li>
       <li><div><h3>Get your first day approved</h3><p>Send your first day of posts in your <b>private creator Discord channel</b> or on <b>SideShift</b>. We'll approve them ASAP.</p></div></li>
     </ol>
-    <button type="button" class="copy-tags" id="copy-tags">Copy hashtag &amp; tag</button>
   </section>
 
   <a class="up-next" href="#pay"><div><small>Up next</small><span>Your pay: $1,000 a month, plus bonuses up to $800 per video</span></div><b class="arrow" aria-hidden="true">↓</b></a>
@@ -650,16 +649,6 @@ a { color: var(--accent); }
 
 <script>
 {
-  const btn = document.getElementById("copy-tags");
-  const text = "#menufitcreator @menufit.app";
-  const label = btn.textContent;
-  btn.addEventListener("click", () => {
-    const done = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = label; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => done("Copied!"), () => done(text));
-    } else { done(text); }
-  });
-
   const links = Array.from(document.querySelectorAll(".toc a"));
   const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
   const visible = {};
