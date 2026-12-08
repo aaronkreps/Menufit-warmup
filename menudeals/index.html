@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MenuDeals Account Warmup</title>
+<meta name="claude:search" content="An account setup and warmup guide for new MenuDeals UGC creators. Creators set up TikTok, Instagram, YouTube and Facebook accounts, warm them up in the food deals and hacks niche, tick off a ready-to-post checklist and ramp up their posting. Light page with green cards, a day-by-day timeline and a pay summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: one readable column, a facts strip, a step-by-step timeline, and a tickable final checklist. One blue look with white accents in every theme. */
+:root {
+  --bg: #3b7a12;
+  --surface: #4c8f1f;
+  --fg: #ffffff;
+  --muted: #e3f3cf;
+  --line: #6aa83a;
+  --accent: #ffffff;
+  --accent-soft: #5a9a2c;
+  --warn: #3b7a12;
+  --warn-soft: #ffffff;
+  --bg-edge: #1f4a08;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+/* Fixed vignette: the page fades to a deeper blue toward the screen edges. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, var(--bg) 35%, var(--bg-edge) 100%);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  padding-block: 2.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.eyebrow {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+}
+section { display: flex; flex-direction: column; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
+
+header { display: flex; flex-direction: column; gap: 0.9rem; }
+
+/* Facts strip */
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.fact { background: var(--surface); padding: 1rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.fact b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 0.9rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 560px) { .facts { grid-template-columns: repeat(2, 1fr); } .fact:last-child { grid-column: span 2; } }
+
+/* Setup list */
+.setup { list-style: none; padding: 0; gap: 0.9rem; }
+.setup li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; }
+.setup li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.setup li > div { min-width: 0; }
+.handles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.handles code {
+  font-family: var(--font-body); font-size: 0.95rem; background: var(--accent-soft); color: var(--fg);
+  padding: 0.15rem 0.55rem; border-radius: 999px;
+}
+
+/* Timeline */
+.timeline { list-style: none; padding: 0; gap: 0; }
+.day { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.day:last-child { border-bottom: 1px solid var(--line); }
+.day-label { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+.day-label small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.day-body { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.day.go { background: var(--accent-soft); border-radius: 10px; border-top-color: transparent; padding-inline: 0.75rem; margin-top: 0.5rem; }
+.day.go + .day, .day.go:last-child { border-bottom: 0; }
+
+.searches { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.searches span {
+  font-size: 0.9rem; border: 1px solid var(--line); background: var(--surface); padding: 0.1rem 0.6rem; border-radius: 6px;
+}
+
+/* Do / don't */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.rule-col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.rule-col h3 { display: flex; align-items: center; gap: 0.5rem; }
+.pill { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.15rem 0.55rem; border-radius: 999px; }
+.pill.do { background: var(--accent-soft); color: var(--accent); }
+.pill.dont { background: var(--warn-soft); color: var(--warn); }
+@media (max-width: 620px) { .rules { grid-template-columns: 1fr; } }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; gap: 0.25rem; }
+.checklist label {
+  display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.7rem; align-items: start;
+  padding: 0.6rem 0.75rem; border-radius: 8px; cursor: pointer;
+}
+.checklist label:hover { background: var(--accent-soft); }
+.checklist input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--accent); }
+.handles code { border: 1px solid var(--line); }
+.checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.progress-row { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.bar { flex: 1 1 12rem; height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease; }
+#progress-text { font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#ready { font-weight: 700; color: var(--accent); }
+button.reset {
+  font: inherit; font-size: 0.9rem; color: var(--muted); background: none; border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.2rem 0.7rem; cursor: pointer;
+}
+button.reset:hover { color: var(--fg); border-color: var(--muted); }
+
+.callout {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+footer { font-size: 0.9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+/* Brand row */
+.brand { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
+.brand img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 18px rgba(30, 60, 10, 0.22); }
+.brand-text { display: flex; flex-direction: column; gap: 0.1rem; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1; }
+
+.hub-video { flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.hub-video-label { font-weight: 700; }
+.video-frame { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--warn); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hub-video-alt { color: var(--warn); font-size: 0.9rem; }
+.video-soon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--warn-soft); font-weight: 700; opacity: 0.8; }
+.goal { background: var(--warn-soft); color: var(--warn); border-radius: 16px; padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 0.3rem; box-shadow: 0 10px 30px rgba(30, 60, 10, 0.22); }
+.goal-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.goal-amt { font-family: var(--font-display); font-size: clamp(1.4rem, 5vw, 1.8rem); font-weight: 800; line-height: 1.15; }
+.hub-keys { flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.key-points { gap: 0.5rem; }
+.key-points li { font-size: 1.02rem; }
+.key-points li.soon { list-style: none; margin-left: -1.2rem; border: 2px dashed var(--warn); border-radius: 10px; padding: 0.7rem 0.9rem; opacity: 0.7; font-style: italic; }
+.hub-link[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+
+/* Posting steps */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: flex; flex-direction: column; gap: 0.75rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--warn-soft); color: var(--warn); font-family: var(--font-display); font-weight: 800; }
+.steps li > div { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+
+/* Creator site callout: inverted white card so it is the first thing people notice */
+.hub { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: var(--warn-soft); color: var(--warn); border-radius: 16px; padding: 1.4rem; box-shadow: 0 10px 30px rgba(30, 60, 10, 0.22); }
+.hub-text { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; flex: 1 1 18rem; }
+.hub-text h3 { font-size: 1.45rem; font-weight: 800; }
+.hub-text p { font-size: 1.05rem; }
+.hub .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--warn); color: var(--warn-soft); padding: 0.2rem 0.65rem; border-radius: 999px; }
+.hub .handles code { background: var(--warn); color: var(--warn-soft); border-color: var(--warn); font-weight: 700; }
+.hub-link { display: inline-block; font-weight: 700; text-decoration: none; background: var(--warn); color: var(--warn-soft); padding: 0.65rem 1.2rem; border-radius: 999px; white-space: nowrap; }
+
+/* Section nav: fixed sidebar on wide screens, sticky chip bar on phones */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#creator-site, section { scroll-margin-top: 4.5rem; }
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg-edge); border-bottom: 1px solid var(--line); }
+.toc ol { list-style: none; margin: 0; padding-block: 0.6rem; padding-inline: 1rem; display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
+.toc ol::-webkit-scrollbar { display: none; }
+.toc .toc-title { display: none; }
+.toc a { display: block; white-space: nowrap; text-decoration: none; color: var(--muted); font-size: 0.85rem; padding: 0.35rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); }
+.toc a:hover { color: var(--fg); border-color: var(--muted); }
+.toc a.active { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-soft); font-weight: 700; }
+@media (min-width: 1100px) {
+  #creator-site, section { scroll-margin-top: 1.5rem; }
+  .toc { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 2.5rem); left: max(1.5rem, calc(50% - 23rem - 13.5rem)); width: 11rem; background: none; border: 0; }
+  .toc .toc-title { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.6rem 0.8rem; }
+  .toc ol { flex-direction: column; padding: 0; gap: 0.25rem; overflow: visible; }
+  .toc a { border: 0; border-radius: 8px; font-size: 1rem; padding: 0.45rem 0.8rem; }
+  .toc a:hover { background: var(--accent-soft); }
+}
+
+/* App icons in platform chips (official monochrome marks, unaltered) */
+.handles code.app { display: inline-flex; align-items: center; gap: 0.4rem; }
+.handles code.app svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+/* Expectations */
+.expect { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+.expect h3 { font-size: 1.3rem; font-weight: 800; }
+.expect-list { list-style: none; padding: 0; gap: 0.75rem; }
+.expect-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.expect-list li > b:first-child { display: block; margin-bottom: 0.25rem; }
+
+/* Pay */
+.retainer { background: var(--warn-soft); color: var(--warn); border-radius: 16px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.3rem; box-shadow: 0 10px 30px rgba(30, 60, 10, 0.22); }
+.retainer-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.retainer-amt { font-family: var(--font-display); font-size: clamp(2.4rem, 9vw, 3.2rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.retainer-amt small { font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; margin-left: 0.2rem; }
+.bonus { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+.bonus h3 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; font-size: 1.3rem; font-weight: 800; }
+.bonus-note { font-family: var(--font-body); font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+.tiers { list-style: none; padding: 0; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tiers li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.tiers li:first-child { border-top: 0; }
+.tiers b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; }
+
+.fun { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+
+/* Script forms: two mini scripts read top to bottom, CTA block in white */
+.script-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-block: 0.8rem; }
+.script-col { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.col-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.script-col .ln { border: 1px dashed var(--muted); border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.script-col .ln.tall { padding-block: 1.1rem; }
+.script-col .ln.cta { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-soft); font-weight: 700; }
+
+/* Required hashtag rule */
+.tag-rule { background: var(--warn-soft); color: var(--warn); border-radius: 16px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1rem; box-shadow: 0 10px 30px rgba(30, 60, 10, 0.22); }
+.tag-rule .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--warn); color: var(--warn-soft); padding: 0.2rem 0.65rem; border-radius: 999px; }
+.tag-rule h3 { font-size: 1.35rem; font-weight: 800; }
+.caption-example { border: 2px dashed var(--warn); border-radius: 12px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.caption-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.caption-example p { font-size: 1.05rem; overflow-wrap: anywhere; }
+.caption-example .muted-part { opacity: 0.7; font-style: italic; }
+.caption-example mark { background: var(--warn); color: var(--warn-soft); font-weight: 700; padding: 0.05rem 0.35rem; border-radius: 6px; }
+.copy-tags { align-self: flex-start; font: inherit; font-weight: 700; background: var(--warn); color: var(--warn-soft); border: 0; border-radius: 999px; padding: 0.6rem 1.1rem; cursor: pointer; }
+
+.bonus-scope { font-size: 0.85rem; color: var(--muted); margin-top: -0.4rem; }
+.bonus .fb-head { margin-top: 0.6rem; }
+
+/* App Store mark in its real colors: blue gradient tile, white glyph */
+.appstore-icon { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 0.42em; background: linear-gradient(180deg, #1bc4fb 0%, #1d6ff2 100%); flex: none; }
+.appstore-icon svg { width: 1em; height: 1em; fill: #ffffff; }
+.rank-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem; background: var(--warn-soft); color: var(--warn); font-weight: 700; font-size: 0.9rem; padding: 0.3rem 0.9rem 0.3rem 0.35rem; border-radius: 999px; margin-top: -0.4rem; }
+
+/* Bio examples */
+.bios { list-style: none; padding: 0; gap: 0.4rem; }
+.bios li { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.98rem; }
+
+/* Views impact */
+.impact { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.impact-num { flex: 1 1 10rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.impact-num b { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.impact-num.good b { color: var(--accent); }
+.impact-num span { font-size: 0.95rem; color: var(--muted); }
+.impact-arrow { font-size: 1.8rem; color: var(--muted); }
+@media (max-width: 480px) { .impact-arrow { display: none; } }
+
+.day-label { line-height: 1.25; }
+.day { grid-template-columns: 6.5rem 1fr; }
+@media (max-width: 480px) { .day { grid-template-columns: 1fr; gap: 0.4rem; } }
+.day.key { border-left: 0; }
+.day-body h3 { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.note { background: var(--warn-soft); color: var(--warn); padding: 0.6rem 0.8rem; border-radius: 8px; font-weight: 700; }
+
+/* ===== Easy-reading version ===== */
+:root {
+  --bg: #f6faf1;
+  --surface: #ffffff;
+  --fg: #16240f;
+  --muted: #4b5a44;
+  --line: #dbe7cf;
+  --accent: #3b7a12;
+  --accent-soft: #edf7e1;
+  --warn: #14260a;
+  --warn-soft: #96d449;
+  --bg-edge: #ffffff;
+  color-scheme: light;
+}
+/* Soft blue fade at the screen edges; the reading column stays light */
+body::before { background: radial-gradient(ellipse 80% 75% at 50% 45%, var(--bg) 50%, #cfe9ad 100%); }
+body { font-size: 1.125rem; line-height: 1.7; }
+.wrap { max-width: 42rem; gap: 2.5rem; }
+h2 { font-size: 1.85rem; color: var(--fg); }
+.lede { color: var(--fg); }
+a { color: var(--accent); }
+
+/* Creator site card: long text, so dark on white with a blue frame */
+.hub { background: var(--surface); color: var(--fg); border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(59, 122, 18, 0.12); }
+.hub .tag, .hub-link { background: var(--accent); color: #ffffff; }
+.hub .handles code { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.video-frame { background: var(--accent-soft); border: 2px dashed var(--line); }
+.video-soon { color: var(--accent); }
+.key-points li.soon { border-color: var(--line); }
+.hub-video-label { color: var(--fg); }
+
+/* Cards and lists on white */
+.fact, .rule-col, .steps li, .expect-list li, .tiers, .callout { box-shadow: 0 2px 8px rgba(22, 36, 15, 0.05); }
+.fact span { color: var(--muted); }
+.day.go { background: var(--accent-soft); }
+.bios li { background: var(--surface); }
+.handles code { color: var(--fg); }
+.checklist label:hover { background: var(--accent-soft); }
+.toc { box-shadow: 0 2px 10px rgba(22, 36, 15, 0.06); }
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--fg); }
+.toc a.read::after { content: " ✓"; color: var(--accent); font-weight: 700; }
+.toc a.active.read::after { color: #ffffff; }
+
+/* Reading progress bar along the very top */
+.read-bar { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--accent); z-index: 20; transition: width 0.1s linear; }
+@media (prefers-reduced-motion: reduce) { .read-bar { transition: none; } }
+
+/* Read-time line under the intro */
+.read-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; color: var(--muted); }
+.read-meta b { color: var(--fg); }
+
+/* "Part X of 5" labels */
+.part { display: inline-flex; align-items: center; gap: 0.5rem; }
+.part i { font-style: normal; background: var(--accent); color: #ffffff; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; letter-spacing: 0.04em; }
+
+/* "Up next" teasers between sections */
+.up-next { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 0.85rem 1rem; }
+.up-next:hover { border-color: var(--accent); }
+.up-next small { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.up-next span { font-weight: 700; }
+.up-next .arrow { margin-left: auto; font-size: 1.3rem; color: var(--accent); }
+
+/* Finish card */
+.finish { background: var(--accent); color: #ffffff; border-radius: 16px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.4rem; text-align: center; }
+.finish h3 { font-size: 1.45rem; font-weight: 800; }
+
+/* "Where are you right now?" jump buttons */
+.where { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.4rem; }
+.where-title { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+.where-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.where-grid a { display: flex; flex-direction: column; gap: 0.15rem; text-decoration: none; color: var(--fg); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 0.8rem 0.9rem; box-shadow: 0 2px 8px rgba(22, 36, 15, 0.05); }
+.where-grid a:hover { border-color: var(--accent); }
+.where-grid span { font-size: 1.4rem; line-height: 1.2; }
+.where-grid b { font-size: 1rem; line-height: 1.25; }
+.where-grid small { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+@media (max-width: 640px) { .where-grid { grid-template-columns: repeat(2, 1fr); } }
+/* Make the jump buttons read as buttons: blue frame, "Go" chip, press/hover feedback */
+.where-grid a { position: relative; background: var(--accent-soft); border: 2px solid var(--accent); box-shadow: 0 3px 0 var(--accent); padding-bottom: 2.6rem; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease; }
+.where-grid a b { color: var(--accent); }
+.where-grid a::after { content: "Go ↓"; position: absolute; left: 0.9rem; bottom: 0.7rem; font-size: 0.8rem; font-weight: 700; background: var(--accent); color: #ffffff; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.where-grid a:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 0 #295a0b; }
+.where-grid a:hover b, .where-grid a:hover small { color: #ffffff; }
+.where-grid a:hover::after { background: #ffffff; color: var(--accent); }
+.where-grid a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) { .where-grid a { transition: none; } .where-grid a:hover, .where-grid a:active { transform: none; } }
+/* Compact buttons: icon left, text middle, small arrow right */
+.where-grid { gap: 0.5rem; }
+.where-grid a { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 0.5rem; row-gap: 0; align-items: center; padding: 0.5rem 0.65rem; border-radius: 10px; }
+.where-grid span { grid-row: 1 / 3; font-size: 1.1rem; }
+.where-grid b { font-size: 0.9rem; line-height: 1.2; }
+.where-grid small { font-size: 0.75rem; line-height: 1.25; }
+.where-grid a::after { content: "↓"; position: static; grid-column: 3; grid-row: 1 / 3; font-size: 0.8rem; padding: 0; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; }
+.where-title { font-size: 1.05rem; }
+.where-grid { grid-template-columns: repeat(2, 1fr); }
+#day-1, #warming-up { scroll-margin-top: 4.5rem; }
+@media (min-width: 1100px) { #day-1, #warming-up { scroll-margin-top: 1.5rem; } }
+.light-warmup { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; }
+/* Pop-up card when the checklist is finished */
+.done-card { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 1rem; background: rgba(22, 36, 15, 0.25); cursor: pointer; }
+.done-card[hidden] { display: none; }
+.done-inner { background: #ffffff; color: var(--fg); border: 3px solid var(--accent); border-radius: 20px; padding: 1.6rem 2rem; text-align: center; display: flex; flex-direction: column; gap: 0.35rem; box-shadow: 0 20px 60px rgba(59, 122, 18, 0.35); max-width: 22rem; }
+.done-inner b { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
+.done-emoji { font-size: 3.2rem; line-height: 1; }
+.done-card.show .done-inner { animation: pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.done-card.show .done-emoji { animation: wiggle 0.9s ease 0.35s both; }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes wiggle { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-18deg) scale(1.2); } 40% { transform: rotate(14deg) scale(1.2); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .done-card.show .done-inner, .done-card.show .done-emoji { animation: none; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+<div class="read-bar" id="read-bar" aria-hidden="true"></div>
+<nav class="toc" aria-label="Page sections">
+  <p class="toc-title">On this page</p>
+  <ol>
+    <li><a href="#creator-site">Creator site</a></li>
+    <li><a href="#schedule">Warmup</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#post">Posting</a></li>
+    <li><a href="#pay">Pay</a></li>
+  </ol>
+</nav>
+<main class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="MenuDeals app icon" width="56" height="56">
+      <div class="brand-text"><span class="brand-name">MenuDeals</span><p class="eyebrow">Creator onboarding</p></div>
+    </div>
+    <p class="rank-badge"><span class="appstore-icon" role="img" aria-label="App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"/></svg></span> Top 10 app in Health &amp; Fitness</p>
+    <h1>Account Setup &amp; Warmup Guide</h1>
+    <p class="lede">Before your first post, spend a few days using your new accounts the way a fan of food deals and hacks would. This trains the algorithm to show your videos to the right people.</p>
+    <nav class="where" aria-label="Jump to where you are">
+      <p class="where-title">Where are you right now?</p>
+      <div class="where-grid">
+        <a href="#day-1"><span aria-hidden="true">📞</span><b>Just had my call</b><small>Set up your accounts</small></a>
+        <a href="#warming-up"><span aria-hidden="true">🔥</span><b>Warming up</b><small>Train the algorithm</small></a>
+        <a href="#checklist"><span aria-hidden="true">✅</span><b>Ready to post</b><small>Check you're set</small></a>
+        <a href="#post"><span aria-hidden="true">🎬</span><b>Posting daily</b><small>Your posting steps</small></a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hub" id="creator-site">
+    <div class="hub-text">
+      <span class="tag">Start here</span>
+      <h3>The MenuDeals creator site</h3>
+      <p>The site gives you <b>video ideas</b> and keeps updating with the latest, CTAs included. The <b>Discord</b> is always posting the newest viral formats. Check both before you film.</p>
+      <div class="handles"><code>Fresh video ideas</code><code>Always up to date</code><code>Viral formats in Discord</code></div>
+    </div>
+    <a class="hub-link" aria-disabled="true" role="link">Creator site coming soon</a>
+  </div>
+
+  <div class="goal">
+    <span class="goal-label">The goal</span>
+    <b class="goal-amt">Get your whole For You page in the niche</b>
+    <p>Every video on your feed should be food deals and hacks.</p>
+  </div>
+
+  <div class="impact">
+    <div class="impact-num"><b>200</b><span>views on a first post from a cold account</span></div>
+    <div class="impact-arrow" aria-hidden="true">→</div>
+    <div class="impact-num good"><b>1,000+</b><span>views on a first post from a warmed-up account</span></div>
+  </div>
+
+  <div class="facts" role="list">
+    <div class="fact" role="listitem"><b>20+</b><span>niche creators followed</span></div>
+    <div class="fact" role="listitem"><b>Days 2–3</b><span>warming up your accounts</span></div>
+    <div class="fact" role="listitem"><b>4</b><span>accounts: TikTok, Instagram, YouTube, Facebook</span></div>
+  </div>
+
+  <a class="up-next" href="#schedule"><div><small>Up next</small><span>The 3-day warmup that takes a first post from 200 views to 1,000+</span></div><b class="arrow" aria-hidden="true">↓</b></a>
+
+  <section id="schedule">
+    <p class="eyebrow">Step by step</p>
+    <h2>The warmup</h2>
+    <ol class="timeline">
+      <li class="day" id="day-1">
+        <div class="day-label">Day 1<small>Create</small></div>
+        <div class="day-body">
+          <h3>Create your accounts</h3>
+          <p>Make a new account on each of these apps:</p>
+          <div class="handles"><code class="app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</code><code class="app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</code><code class="app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</code><code class="app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</code></div>
+          <p>Use a username that combines your name with one of these:</p>
+          <div class="handles"><code>namedeals</code><code>dealsw_</code><code>_deals</code><code>_hacks</code><code>cheapeatsw_</code><code>_saves</code><code>savesw_</code><code>grubdealsw_</code><code>_eatsforless</code><code>menuhacksw_</code><code>_dealdrops</code><code>brokew_</code></div>
+          <p class="note">Required: add <b>MenuFit partner</b> to your bio.</p>
+          <p>💭 Ideas for your bio:</p>
+          <ul class="bios">
+            <li>Freebies | Coupons | Deals</li>
+            <li>Saving you money every day</li>
+            <li>Your daily dose of freebies and deals!</li>
+            <li>Daily deals 🍔</li>
+            <li>Saving money at every turn</li>
+            <li>Savings every day</li>
+            <li>Hitting my goals for less</li>
+            <li>How to get more for less</li>
+            <li>Obsessed with deals</li>
+            <li>Never paying full price for food again</li>
+            <li>Fast food deals and secret menu hacks</li>
+            <li>Eating out for less, every day</li>
+            <li>Finding the best deal at every drive-thru</li>
+          </ul>
+        </div>
+      </li>
+      <li class="day key" id="warming-up">
+        <div class="day-label">Days 2–3<small>Warm up</small></div>
+        <div class="day-body">
+          <h3>Train the algorithm <span class="pill dont">Important</span></h3>
+          <p class="fun">This is your bulletproof excuse to doomscroll!</p>
+          <p>Do the full warmup on <b>TikTok</b>. Stay inside the <b>food deals and hacks</b> niche the whole time: fast food deals, secret menus, restaurant hacks and saving money on food.</p>
+          <ul>
+            <li><b>Like</b> videos in the niche.</li>
+            <li><b>Occasionally repost</b> videos that are directly in our niche.</li>
+            <li><b>Follow 20+ creators</b> in the niche.</li>
+            <li><b>Comment</b> on videos every so often.</li>
+          </ul>
+          <div class="light-warmup">
+            <p><b>Instagram and Facebook:</b> a lighter warmup. Just <b>follow some creators</b> in the niche and <b>like a couple of videos</b>.</p>
+          </div>
+          <p class="note">This step is the difference between about 200 views and 1,000+ on your first post. Do not rush this process.</p>
+        </div>
+      </li>
+            <li>Your profile, showing you follow <b>20+ creators</b>.</li>
+            <li>Your reposts, showing videos that are <b>directly in our niche</b>.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <a class="up-next" href="#checklist"><div><small>Up next</small><span>Your 7-item checklist, so you know you're ready to post</span></div><b class="arrow" aria-hidden="true">↓</b></a>
+
+  <section id="checklist">
+    <p class="eyebrow">Before you post</p>
+    <h2>Ready-to-post checklist</h2>
+    <p>Your ticks are saved on this device only.</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox" id="c1"><span>TikTok, Instagram, YouTube and Facebook accounts created with a username from the list</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>Same short bio with <b>MenuFit partner</b> added on every app (pick one from <a href="#schedule">Day 1</a>)</span></label></li>
+      <li><label><input type="checkbox" id="c2"><span>TikTok: liked videos in the food deals and hacks niche</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span>TikTok: occasionally reposted videos directly in our niche</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span>TikTok: following 20+ niche creators</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span>TikTok: left a few comments on niche videos</span></label></li>
+      <li><label><input type="checkbox" id="c8"><span>Instagram and Facebook: followed some niche creators and liked a couple of videos</span></label></li>
+    </ul>
+    <div class="progress-row">
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <span id="progress-text">0 of 7 done</span>
+      <button type="button" class="reset" id="reset">Clear ticks</button>
+    </div>
+    <p id="ready" hidden>🎉 You're ready to film!</p>
+    <div class="done-card" id="done-card" role="status" hidden>
+      <div class="done-inner">
+        <div class="done-emoji" aria-hidden="true">🎉</div>
+        <b>You're ready to film!</b>
+        <p>7 of 7 done. Time to make your first video.</p>
+      </div>
+    </div>
+  </section>
+
+  <a class="up-next" href="#post"><div><small>Up next</small><span>How to ramp up your posting, plus the one rule for your bio</span></div><b class="arrow" aria-hidden="true">↓</b></a>
+
+  <section id="post">
+    <p class="eyebrow">After warmup</p>
+    <h2>Time to post</h2>
+    <p>Your accounts are warmed up. Here's how to start posting.</p>
+    <ol class="steps">
+      <li><div><h3>Get your ideas</h3><p>Open the <a href="#creator-site">MenuDeals creator site</a> for the latest video ideas, CTA included, and check the <b>Discord</b> for the newest viral formats. Say the CTA exactly as it's written.</p></div></li>
+      <li><div><h3>Ramp up your posting</h3><p>Once your accounts are fully warm, build up slowly: <b>1 video on your first day</b> of posting, <b>2 on the second day</b>, then <b>3 a day from the third day on</b>. Keep watching and engaging in the niche for 10 minutes, a few times a day, through those first days.</p></div></li>
+      <li><div><h3>Film your videos</h3><p>Film in the format and style that works for you, and keep each video under 30 seconds.</p></div></li>
+      <li><div><h3>Get your first day of posts approved</h3><p>Every video from your <b>first day of posting</b> needs approval. Send them in your <b>private creator Discord channel</b> or on <b>SideShift</b> and wait for the OK before posting.</p></div></li>
+    </ol>
+
+    <div class="tag-rule" id="bio">
+      <span class="tag">Required on every account</span>
+      <h3>Put "MenuFit partner" in your bio</h3>
+      <p>Add <b>MenuFit partner</b> to your bio on <b>every account</b>: TikTok, Instagram, YouTube and Facebook. <b>No hashtags or tags needed</b> in your captions.</p>
+    </div>
+
+    <div class="expect">
+      <h3>Expectations</h3>
+      <ul class="expect-list">
+        <li><b>Your first day of posts needs approval.</b> Send them in your private creator Discord channel or on SideShift before posting.</li>
+        <li><b>1, then 2, then 3 posts a day, cross-posted.</b> Ramp up over your first 3 days of posting, then it's 3 a day. We know you have a life. If you can't post, just let us know 😌</li>
+      </ul>
+    </div>
+  </section>
+
+  <a class="up-next" href="#pay"><div><small>Up next</small><span>Your pay: $1,000 a month, plus bonuses up to $800 per video</span></div><b class="arrow" aria-hidden="true">↓</b></a>
+
+  <section id="pay">
+    <p class="eyebrow">Compensation</p>
+    <h2>The pay</h2>
+    <div class="retainer">
+      <span class="retainer-label">Base retainer</span>
+      <b class="retainer-amt">$1,000<small>/month</small></b>
+      <p>Guaranteed for <b>90 posts per month</b>, cross-posted.</p>
+      <p>Paid in <b>2-week cycles</b>: <b>$500 every 2 weeks</b>.</p>
+    </div>
+    <div class="bonus">
+      <h3>Bonuses <span class="bonus-note">per video, no cap</span></h3>
+      <p class="bonus-scope">(besides Facebook)</p>
+      <ul class="tiers">
+        <li><span>25,000+ views</span><b>$25</b></li>
+        <li><span>50,000+ views</span><b>$80</b></li>
+        <li><span>100,000+ views</span><b>$200</b></li>
+        <li><span>500,000+ views</span><b>$800</b></li>
+      </ul>
+      <h3 class="fb-head">Facebook bonuses <span class="bonus-note">per video, no cap</span></h3>
+      <ul class="tiers">
+        <li><span>100,000+ views</span><b>$50</b></li>
+        <li><span>500,000+ views</span><b>$200</b></li>
+      </ul>
+      <p class="bonus-note">Bonuses don't stack. Each video earns the highest tier it reaches, so a 500,000-view video pays $800 (or $200 on Facebook).</p>
+    </div>
+  </section>
+
+  <div class="finish">
+    <h3>🎉 You made it to the end</h3>
+    <p>You're all caught up. Questions? Ask in your private creator Discord channel.</p>
+  </div>
+
+  <footer>MenuDeals creator program · Account warmup requirements</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = "menudeals-warmup-checklist";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checklist input"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+
+  // Confetti burst when the last box gets ticked (not on page load)
+  function simpleConfetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = document.createElement("canvas");
+    c.setAttribute("aria-hidden", "true");
+    c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+    document.body.appendChild(c);
+    var ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1;
+    var W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
+    var colors = ["#3b7a12", "#96d449", "#ffc83d", "#2ecc71", "#ff6b6b", "#a46bff"];
+    var parts = [];
+    for (var i = 0; i < 160; i++) {
+      var fromLeft = i % 2 === 0;
+      parts.push({
+        x: fromLeft ? 0 : W, y: H * 0.75,
+        vx: (fromLeft ? 1 : -1) * (6 + Math.random() * 10) * dpr,
+        vy: -(14 + Math.random() * 12) * dpr,
+        w: (6 + Math.random() * 6) * dpr, h: (8 + Math.random() * 8) * dpr,
+        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+        color: colors[i % colors.length]
+      });
+    }
+    var start = performance.now();
+    (function frame(t) {
+      var age = t - start;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = age > 2600 ? Math.max(0, 1 - (age - 2600) / 900) : 1;
+      parts.forEach(function (p) {
+        p.vy += 0.45 * dpr; p.vx *= 0.985; p.vy *= 0.985;
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 2);
+        ctx.restore();
+      });
+      if (age < 3500) requestAnimationFrame(frame); else c.remove();
+    })(start);
+  }
+
+  // Big celebration: explosion from the checklist, side cannons, a 2.5s stream and a pop-up card
+  function celebrate(from) {
+    showCard();
+    if (navigator.vibrate) { try { navigator.vibrate([60, 40, 120]); } catch (e) {} }
+    var fx = window.confetti;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!fx) { simpleConfetti(); return; }
+    var colors = ["#3b7a12", "#96d449", "#ffc83d", "#2ecc71", "#ff6b6b", "#a46bff", "#ff9f1c"];
+    var r = from.getBoundingClientRect();
+    var origin = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight };
+    var base = { colors: colors, zIndex: 60, disableForReducedMotion: true };
+    // 1. Explosion from the box they just ticked
+    fx(Object.assign({}, base, { particleCount: 160, spread: 100, startVelocity: 55, scalar: 1.1, origin: origin }));
+    fx(Object.assign({}, base, { particleCount: 60, spread: 360, startVelocity: 35, shapes: ["star"], scalar: 1.4, origin: origin }));
+    // 2. Cannons from both bottom corners
+    setTimeout(function () {
+      fx(Object.assign({}, base, { particleCount: 120, angle: 60, spread: 70, startVelocity: 75, origin: { x: 0, y: 0.95 } }));
+      fx(Object.assign({}, base, { particleCount: 120, angle: 120, spread: 70, startVelocity: 75, origin: { x: 1, y: 0.95 } }));
+    }, 250);
+    // 3. Steady stream from the sides
+    var end = Date.now() + 2500;
+    (function stream() {
+      fx(Object.assign({}, base, { particleCount: 4, angle: 60, spread: 55, startVelocity: 60, origin: { x: 0, y: 0.7 } }));
+      fx(Object.assign({}, base, { particleCount: 4, angle: 120, spread: 55, startVelocity: 60, origin: { x: 1, y: 0.7 } }));
+      if (Date.now() < end) requestAnimationFrame(stream);
+    })();
+    // 4. Final shower from the top
+    setTimeout(function () {
+      fx(Object.assign({}, base, { particleCount: 200, spread: 160, startVelocity: 30, gravity: 0.8, ticks: 300, origin: { x: 0.5, y: -0.1 }, angle: 270 }));
+    }, 900);
+  }
+
+  function showCard() {
+    var card = document.getElementById("done-card");
+    card.hidden = false;
+    card.classList.remove("show"); void card.offsetWidth; card.classList.add("show");
+    clearTimeout(showCard.t);
+    showCard.t = setTimeout(hideCard, 3800);
+  }
+  function hideCard() { document.getElementById("done-card").hidden = true; }
+  document.getElementById("done-card").addEventListener("click", hideCard);
+
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById("bar").style.width = (done / boxes.length * 100) + "%";
+    document.getElementById("progress-text").textContent = done + " of " + boxes.length + " done";
+    document.getElementById("ready").hidden = done !== boxes.length;
+    var state = {};
+    boxes.forEach(function (b) { state[b.id] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function () {
+      var wasDone = !document.getElementById("ready").hidden;
+      update();
+      if (!wasDone && !document.getElementById("ready").hidden) celebrate(b);
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+  update();
+})();
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  if (!("IntersectionObserver" in window)) return;
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function setActive(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    for (var i = 0; i < targets.length; i++) {
+      if (visible[targets[i].id]) { setActive(targets[i].id); return; }
+    }
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  targets.forEach(function (t) { if (t) io.observe(t); });
+})();
+(function () {
+  var bar = document.getElementById("read-bar");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(1, window.scrollY / max) : 1;
+    bar.style.width = (pct * 100) + "%";
+    links.forEach(function (a) {
+      var t = document.querySelector(a.getAttribute("href"));
+      if (t && t.getBoundingClientRect().bottom < window.innerHeight * 0.6) a.classList.add("read");
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
