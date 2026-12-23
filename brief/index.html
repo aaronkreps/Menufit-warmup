@@ -439,6 +439,9 @@ a { color: var(--accent); }
 @media (max-width: 480px) { .balance { grid-template-columns: 1fr; } }
 .warm-focus { font-size: clamp(2rem, 7.5vw, 2.8rem); line-height: 1.08; letter-spacing: -0.02em; }
 .warm-when { font-size: 1.15rem; font-weight: 700; }
+.first-post { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; box-shadow: 0 8px 24px rgba(23, 71, 201, 0.12); }
+.first-post .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent); color: #ffffff; padding: 0.2rem 0.65rem; border-radius: 999px; }
+.first-post h3 { font-size: 1.3rem; font-weight: 800; }
 .watch-btn { align-self: flex-start; font-weight: 700; text-decoration: none; background: #ffffff; color: var(--accent); padding: 0.6rem 1.15rem; border-radius: 999px; white-space: nowrap; }
 .watch-btn:hover { background: var(--accent-soft); }
 .try { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem 0.75rem; margin-bottom: -0.6rem; }
@@ -590,6 +593,11 @@ a { color: var(--accent); }
       <li><b>Stay in the niche:</b> healthy eating out and fitness.</li>
       <li><b>Engage like a real fan:</b> like, comment and follow creators you enjoy.</li>
     </ul>
+    <div class="first-post" id="first-post">
+      <span class="tag">Your first post</span>
+      <h3>Make it unbranded, funny or relatable</h3>
+      <p>Every creator's first post should be <b>unbranded</b>: something funny or relatable in the healthy eating out and fitness niche, with no MenuFit in it. Your MenuFit videos start after that.</p>
+    </div>
     <p>Setting up a new account? Start with the full <a href="../">account setup &amp; warmup guide</a>.</p>
   </section>
 
