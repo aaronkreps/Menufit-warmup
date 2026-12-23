@@ -442,6 +442,13 @@ a { color: var(--accent); }
 .first-post { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; box-shadow: 0 8px 24px rgba(23, 71, 201, 0.12); }
 .first-post .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent); color: #ffffff; padding: 0.2rem 0.65rem; border-radius: 999px; }
 .first-post h3 { font-size: 1.3rem; font-weight: 800; }
+.first-post-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--fg); background: var(--accent-soft); border: 2px solid var(--accent); box-shadow: 0 3px 0 var(--accent); border-radius: 12px; padding: 0.55rem 1rem 0.55rem 0.6rem; margin-top: 0.3rem; }
+.first-post-link span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.first-post-link b { color: var(--accent); }
+.first-post-link small { font-size: 0.85rem; color: var(--muted); }
+.first-post-link:hover { background: var(--accent); }
+.first-post-link:hover b, .first-post-link:hover small { color: #ffffff; }
+.first-post-link:hover .ex-play { background: #ffffff; color: var(--accent); }
 .watch-btn { align-self: flex-start; font-weight: 700; text-decoration: none; background: #ffffff; color: var(--accent); padding: 0.6rem 1.15rem; border-radius: 999px; white-space: nowrap; }
 .watch-btn:hover { background: var(--accent-soft); }
 .try { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem 0.75rem; margin-bottom: -0.6rem; }
@@ -597,6 +604,7 @@ a { color: var(--accent); }
       <span class="tag">Your first post</span>
       <h3>Make it unbranded, funny or relatable</h3>
       <p>Every creator's first post should be <b>unbranded</b>: something funny or relatable in the healthy eating out and fitness niche, with no MenuFit in it. Your MenuFit videos start after that.</p>
+      <a class="first-post-link" href="https://www.tiktok.com/@megz.mealz/video/7719573314779254046" target="_blank" rel="noopener"><span class="ex-play" aria-hidden="true">▶</span><span><b>Watch an example</b><small>Meg's first post · TikTok</small></span></a>
     </div>
     <p>Setting up a new account? Start with the full <a href="../">account setup &amp; warmup guide</a>.</p>
   </section>
