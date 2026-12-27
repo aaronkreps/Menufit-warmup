@@ -364,6 +364,9 @@ a { color: var(--accent); }
 .where-grid { grid-template-columns: repeat(2, 1fr); }
 #day-1, #warming-up { scroll-margin-top: 4.5rem; }
 @media (min-width: 1100px) { #day-1, #warming-up { scroll-margin-top: 1.5rem; } }
+.gate { margin-top: 0.8rem; background: #fff; color: #10245e; border-radius: 10px; padding: 0.75rem 0.9rem; }
+.gate > b { display: block; margin-bottom: 0.2rem; }
+.gate p { margin: 0; }
 .light-warmup { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; }
 /* Pop-up card when the checklist is finished */
 .done-card { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 1rem; background: rgba(20, 28, 51, 0.25); cursor: pointer; }
@@ -493,12 +496,16 @@ a { color: var(--accent); }
             <p><b>Facebook:</b> a lighter warmup. Just <b>follow some creators</b> in the niche and <b>like a couple of videos</b>.</p>
           </div>
           <p class="note">This step is the difference between about 200 views and 1,000+ on your first post. Do not rush this process.</p>
+          <div class="gate">
+            <b>🚦 The 500-view rule</b>
+            <p>Keep warming up until <b>one of your unbranded posts gets 500+ views</b>. Unbranded means no MenuFit in the video or caption. <b>You need 500 views before you post for MenuFit.</b></p>
+          </div>
         </div>
       </li>
     </ol>
   </section>
 
-  <a class="up-next" href="#checklist"><div><small>Up next</small><span>Your 7-item checklist, so you know you're ready to post</span></div><b class="arrow" aria-hidden="true">↓</b></a>
+  <a class="up-next" href="#checklist"><div><small>Up next</small><span>Your 8-item checklist, so you know you're ready to post</span></div><b class="arrow" aria-hidden="true">↓</b></a>
 
   <section id="checklist">
     <p class="eyebrow">Before you post</p>
@@ -512,10 +519,11 @@ a { color: var(--accent); }
       <li><label><input type="checkbox" id="c4"><span>TikTok and Instagram: following 20+ niche creators on each (not MenuFit UGC creators)</span></label></li>
       <li><label><input type="checkbox" id="c5"><span>TikTok: left a few comments on niche videos</span></label></li>
       <li><label><input type="checkbox" id="c8"><span>Instagram and Facebook: liked a couple of niche videos, and followed some creators on Facebook</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>One of my unbranded posts hit <b>500+ views</b></span></label></li>
     </ul>
     <div class="progress-row">
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-      <span id="progress-text">0 of 7 done</span>
+      <span id="progress-text">0 of 8 done</span>
       <button type="button" class="reset" id="reset">Clear ticks</button>
     </div>
     <p id="ready" hidden>🎉 You're ready to film!</p>
@@ -523,7 +531,7 @@ a { color: var(--accent); }
       <div class="done-inner">
         <div class="done-emoji" aria-hidden="true">🎉</div>
         <b>You're ready to film!</b>
-        <p>7 of 7 done. Time to make your first video.</p>
+        <p>8 of 8 done. Time to make your first MenuFit video.</p>
       </div>
     </div>
   </section>
